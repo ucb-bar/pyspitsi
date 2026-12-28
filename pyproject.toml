@@ -1,0 +1,49 @@
+[build-system]
+requires = ["uv_build>=0.12.10,<0.13"]
+build-backend = "uv_build"
+
+[project]
+name = "pyspitsi"
+version = "2026.12.26"
+description = "A Python host for the Tethered Serial Interface (TSI) over SPI."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ethan Gao" }, { name = "Nicolas Reed" }]
+dependencies = [
+    "pyftdi>=0.56",
+    # The PyPI release has the same version number but no transport support
+    "pyuartsi @ git+https://github.com/ucb-bar/pyuartsi@f9f4843a2c4345ecca3a25af5cb9c60e26b4ec7d",
+]
+
+[project.scripts]
+pyspitsi = "pyspitsi.cli:main"
+
+[project.urls]
+Repository = "https://github.com/ucb-bar/pyspitsi.git"
+
+[dependency-groups]
+dev = ["mypy>=1.15", "pytest>=8.0", "ruff>=0.14.0"]
+
+[tool.ruff.lint]
+select = ["B", "D", "E", "F", "I", "N", "RUF", "SIM", "UP"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = "pyftdi.*"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers"
+testpaths = ["tests"]
